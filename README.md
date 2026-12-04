@@ -15,66 +15,115 @@ BondForge is an independent implementation for the Yubi Engineering Campus Chall
 
 ## Requirements
 
+For local Python execution:
 - Python 3.11 or later.
 - pip.
 
+For Docker execution:
+- Docker Desktop.
+- Docker Compose.
+
+## Run with Docker Compose (Recommended)
+
+Docker Compose builds the application image and starts the application with a single command.
+
+Make sure Docker Desktop is running. From the project root directory, execute:
+
+    docker compose up --build
+
+Open the dashboard in your browser:
+
+http://localhost:8000
+
+Check application health:
+
+    curl http://localhost:8000/health
+
+To stop the application, press Ctrl+C and run:
+
+    docker compose down
+
 ## Run locally on Windows
 
-```cmd
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install -r requirements.txt
-set PYTHONPATH=src
-python -m bondforge
-```
+Create and activate a virtual environment:
+
+    python -m venv .venv
+    .venv\Scripts\activate
+
+Install dependencies:
+
+    python -m pip install -r requirements.txt
+
+Set the Python source path and start the application:
+
+    set PYTHONPATH=src
+    python -m bondforge
 
 Open http://localhost:8000 in your browser.
 
 ## Run locally on macOS/Linux
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-export PYTHONPATH=src
-python -m bondforge
-```
+Create and activate a virtual environment:
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+
+Install dependencies:
+
+    python -m pip install -r requirements.txt
+
+Set the Python source path and start the application:
+
+    export PYTHONPATH=src
+    python -m bondforge
+
+Open http://localhost:8000 in your browser.
 
 ## Run tests
 
 Windows CMD:
 
-```cmd
-set PYTHONPATH=src
-python -m pytest -v
-```
+    set PYTHONPATH=src
+    python -m pytest -v
 
 macOS/Linux:
 
-```bash
-PYTHONPATH=src python -m pytest -v
-```
+    PYTHONPATH=src python -m pytest -v
 
-## Docker
+## Run with Docker (Alternative)
 
-```bash
-docker build -t bondforge .
-docker run --rm -p 8000:8000 bondforge
-```
+Build the Docker image:
 
-## API endpoints
+    docker build -t bondforge .
 
-- `GET /health`
-- `POST /api/price`
-- `POST /api/yield`
-- Interactive API documentation: http://localhost:8000/docs
+Start the container:
 
-## Engineering assumptions and limitations
+    docker run --rm -p 8000:8000 bondforge
 
-This is an initial working implementation, not a production-grade market-convention library. Coupon dates are unadjusted and generated backwards from maturity. Business-day calendars, payment-date adjustments, ex-coupon periods, irregular first/last coupon stubs, make-whole provisions, floating-rate bonds and market-specific settlement rules are not currently supported.
+Open http://localhost:8000 in your browser.
 
-Pricing results should be interpreted within these implemented assumptions. Benchmark claims should only be added after measurements on a documented environment.
+## API Endpoints
 
-## Ownership and provenance
+- GET /health - Application health check.
+- POST /api/price - Calculate bond prices and risk metrics.
+- POST /api/yield - Calculate yield from a target clean price.
 
-This repository is being developed as a separate individual assignment. It does not include the HSIF team repository. Any third-party or previously authored code used later must be documented with permission and provenance.
+Interactive API documentation:
+
+http://localhost:8000/docs
+
+## Engineering Assumptions and Limitations
+
+This is an initial working implementation, not a production-grade market-convention library.
+
+Coupon dates are unadjusted and generated backwards from maturity. Business-day calendars, payment-date adjustments, ex-coupon periods, irregular first/last coupon stubs, make-whole provisions, floating-rate bonds and market-specific settlement rules are not currently supported.
+
+Pricing results should be interpreted within these implemented assumptions.
+
+Benchmark claims should only be added after measurements on a documented environment.
+
+## Ownership and Provenance
+
+This repository is being developed as a separate individual assignment. It does not include the HSIF team repository.
+
+Any third-party or previously authored code used later must be documented with permission and provenance.
