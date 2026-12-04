@@ -1,0 +1,509 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BondForge | Fixed Income Analytics</title>
+
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#121a2e;
+  --panel2:#17223a;
+  --line:#263653;
+  --text:#eef3ff;
+  --muted:#92a1bd;
+  --blue:#75a7ff;
+  --green:#57d6a0;
+  --red:#ff7f8b;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 15% 0%,#172b50 0,transparent 42%),var(--bg);
+  color:var(--text);
+  font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;
+}
+
+.wrap { max-width:1180px;margin:auto;padding:30px 22px 60px; }
+
+.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:34px;
+}
+
+.brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font-weight:750;
+  font-size:20px;
+  letter-spacing:-.4px;
+}
+
+.mark {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#7db4ff,#526bdb);
+  display:grid;
+  place-items:center;
+  color:#071329;
+  font-weight:900;
+}
+
+.tag {
+  color:#a8b8d5;
+  border:1px solid var(--line);
+  padding:7px 11px;
+  border-radius:99px;
+  font-size:12px;
+}
+
+.hero h1 {
+  font-size:clamp(30px,4vw,46px);
+  line-height:1.08;
+  letter-spacing:-1.8px;
+  margin:0 0 12px;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:700px;
+  margin:0 0 28px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:390px 1fr;
+  gap:18px;
+}
+
+.panel {
+  background:linear-gradient(180deg,rgba(23,34,58,.96),rgba(18,26,46,.96));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 16px 40px #03071155;
+}
+
+.panel h2 { font-size:16px;margin:0 0 18px; }
+
+.fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+
+.field { display:flex;flex-direction:column;gap:6px; }
+.field.full { grid-column:1/-1; }
+
+label { font-size:12px;color:#aab8d1; }
+
+input,select {
+  width:100%;
+  border:1px solid #30415f;
+  border-radius:9px;
+  background:#0d1528;
+  color:var(--text);
+  padding:10px 11px;
+  font:inherit;
+  outline:none;
+}
+
+input:focus,select:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #75a7ff20;
+}
+
+.btn {
+  margin-top:18px;
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:12px;
+  background:linear-gradient(100deg,#7cb5ff,#8c9cff);
+  color:#071329;
+  font-weight:800;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.btn:hover { filter:brightness(1.08); }
+
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.metric {
+  background:#0d162a;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:16px;
+  min-width:0;
+}
+
+.metric span {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.metric strong {
+  font-size:22px;
+  letter-spacing:-.7px;
+  overflow-wrap:anywhere;
+}
+
+.section { margin-top:20px; }
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.section-head h3 { font-size:14px;margin:0; }
+
+.subtle { color:var(--muted);font-size:12px; }
+
+.table-wrap { overflow:auto; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+th,td {
+  text-align:right;
+  padding:11px 9px;
+  border-bottom:1px solid #263653;
+  white-space:nowrap;
+}
+
+th:first-child,td:first-child { text-align:left; }
+
+th { color:#9eacc6;font-weight:600; }
+
+.status { color:var(--green);font-size:12px; }
+
+.error { color:var(--red);margin-top:12px;font-size:13px; }
+
+.empty {
+  padding:35px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed #344562;
+  border-radius:12px;
+}
+
+.foot { margin-top:22px;color:#7585a2;font-size:11px; }
+
+.loading { opacity:.65;pointer-events:none; }
+
+@media(max-width:850px) {
+  .layout { grid-template-columns:1fr; }
+  .metrics { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:520px) {
+  .wrap { padding:20px 14px; }
+  .metrics { grid-template-columns:1fr; }
+  .fields { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
+  .tag { display:none; }
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="mark">B</div>
+    BondForge
+  </div>
+  <div class="tag">FIXED INCOME · PRICING ENGINE v0.1</div>
+</header>
+
+<section class="hero">
+  <h1>Precision in every<br>cash flow.</h1>
+  <p>
+    Deterministic bond valuation, transparent cash-flow discounting
+    and yield analytics. Configure a bond and inspect every component
+    of its price.
+  </p>
+</section>
+
+<div class="layout">
+
+<section class="panel">
+  <h2>Bond configuration</h2>
+
+  <form id="form">
+    <div class="fields">
+
+      <div class="field">
+        <label for="face">Face value</label>
+        <input id="face" type="number" min="1" step="100" value="1000">
+      </div>
+
+      <div class="field">
+        <label for="coupon">Coupon rate (%)</label>
+        <input id="coupon" type="number" min="0" max="100" step="0.01" value="5.25">
+      </div>
+
+      <div class="field">
+        <label for="yield">Yield (%)</label>
+        <input id="yield" type="number" step="0.01" value="4.8">
+      </div>
+
+      <div class="field">
+        <label for="frequency">Coupon frequency</label>
+        <select id="frequency">
+          <option value="1">Annual</option>
+          <option value="2" selected>Semi-annual</option>
+          <option value="4">Quarterly</option>
+          <option value="12">Monthly</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="issue">Issue date</label>
+        <input id="issue" type="date" value="2024-01-15">
+      </div>
+
+      <div class="field">
+        <label for="maturity">Maturity date</label>
+        <input id="maturity" type="date" value="2030-01-15">
+      </div>
+
+      <div class="field">
+        <label for="settlement">Settlement date</label>
+        <input id="settlement" type="date" value="2026-12-04">
+      </div>
+
+      <div class="field">
+        <label for="daycount">Day-count convention</label>
+        <select id="daycount">
+          <option>ACT/ACT-ISDA</option>
+          <option>ACT/360</option>
+          <option>ACT/365F</option>
+          <option>30E/360</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="btn" type="submit">Calculate bond price ↗</button>
+    <div id="error" class="error"></div>
+  </form>
+</section>
+
+<section class="panel">
+
+  <div class="section-head">
+    <h2>Valuation summary</h2>
+    <span id="status" class="status">● ENGINE READY</span>
+  </div>
+
+  <div id="metrics" class="metrics">
+    <div class="metric">
+      <span>Clean price / 100</span>
+      <strong>—</strong>
+    </div>
+    <div class="metric">
+      <span>Dirty price / 100</span>
+      <strong>—</strong>
+    </div>
+    <div class="metric">
+      <span>Accrued interest / 100</span>
+      <strong>—</strong>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h3>Risk Analytics</h3>
+      <span class="subtle">Yield sensitivity</span>
+    </div>
+
+    <div id="risk-metrics" class="metrics">
+      <div class="metric">
+        <span>Macaulay duration (years)</span>
+        <strong>—</strong>
+      </div>
+      <div class="metric">
+        <span>Modified duration</span>
+        <strong>—</strong>
+      </div>
+      <div class="metric">
+        <span>Convexity</span>
+        <strong>—</strong>
+      </div>
+      <div class="metric">
+        <span>Price elasticity</span>
+        <strong>—</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h3>Discounted cash-flow schedule</h3>
+      <span class="subtle" id="count">Awaiting calculation</span>
+    </div>
+
+    <div id="table" class="empty">
+      Configure bond terms and calculate to view the cash-flow schedule.
+    </div>
+  </div>
+
+  <div class="foot">
+    Prices are expressed per 100 units of face value. This prototype
+    uses unadjusted coupon dates and does not yet apply business-day
+    calendars, settlement lags or market-specific ex-coupon rules.
+  </div>
+
+</section>
+</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const fmt = value => Number(value).toFixed(6);
+
+const payload = () => ({
+  face_value: $('face').value,
+  coupon_rate: $('coupon').value,
+  yield_rate: $('yield').value,
+  frequency: Number($('frequency').value),
+  issue_date: $('issue').value,
+  maturity_date: $('maturity').value,
+  settlement_date: $('settlement').value,
+  day_count: $('daycount').value
+});
+
+$('form').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  $('error').textContent = '';
+  $('status').textContent = '● CALCULATING';
+  $('form').classList.add('loading');
+
+  try {
+    const response = await fetch('/api/price', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload())
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || 'Calculation failed');
+    }
+
+    // Valuation metrics
+    const values = [
+      data.clean_price,
+      data.dirty_price,
+      data.accrued_interest
+    ];
+
+    const valuationLabels = [
+      'Clean price / 100',
+      'Dirty price / 100',
+      'Accrued interest / 100'
+    ];
+
+    $('metrics').innerHTML = values.map((value, index) => `
+      <div class="metric">
+        <span>${valuationLabels[index]}</span>
+        <strong>${fmt(value)}</strong>
+      </div>
+    `).join('');
+
+    // Risk analytics
+    const risk = data.risk_metrics;
+
+    if (!risk) {
+      throw new Error('Risk metrics missing from API response');
+    }
+
+    const riskValues = [
+      risk.macaulay_duration,
+      risk.modified_duration,
+      risk.convexity,
+      risk.price_elasticity
+    ];
+
+    const riskLabels = [
+      'Macaulay duration (years)',
+      'Modified duration',
+      'Convexity',
+      'Price elasticity'
+    ];
+
+    $('risk-metrics').innerHTML = riskValues.map((value, index) => `
+      <div class="metric">
+        <span>${riskLabels[index]}</span>
+        <strong>${fmt(value)}</strong>
+      </div>
+    `).join('');
+
+    // Cash-flow schedule
+    $('count').textContent =
+      `${data.cash_flows.length} scheduled payments`;
+
+    $('table').className = 'table-wrap';
+
+    $('table').innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Payment date</th>
+            <th>Cash flow</th>
+            <th>Periods</th>
+            <th>Present value</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.cash_flows.map(flow => `
+            <tr>
+              <td>${flow.payment_date}</td>
+              <td>${fmt(flow.cash_flow)}</td>
+              <td>${fmt(flow.time_periods)}</td>
+              <td>${fmt(flow.present_value)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+
+    $('status').textContent = '● CALCULATION COMPLETE';
+
+  } catch (error) {
+    $('error').textContent = error.message;
+    $('status').textContent = '● CHECK INPUTS';
+
+  } finally {
+    $('form').classList.remove('loading');
+  }
+});
+</script>
+
+</body>
+</html>
