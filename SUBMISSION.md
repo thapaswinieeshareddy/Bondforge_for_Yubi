@@ -2,7 +2,7 @@
 
 **Candidate Name:** Gangavaram Thapaswini Eesha Reddy  
 **Institution & Roll Identifier:** Vellore Institute of Technology | 23BCE8965
-**GitHub Repository Link:** []  
+**GitHub Repository Link:** https://github.com/thapaswinieeshareddy/Bondforge_for_Yubi
 **Target Commit Hash:** 710a12f3e8bf16cdafbc652e18b6cb4560eb01d5
 
 ## 1. Problem Definition
@@ -42,6 +42,6 @@ The current engine favors auditability and a small dependency footprint. The ini
 
 AI assistance was used for implementation guidance, test planning, documentation review and debugging support. All suggested changes were reviewed and tested by the candidate.
 
-One issue identified during review was that the README used Unix-style environment-variable syntax for starting the application, which would not work directly in Windows CMD. The instructions were corrected to use `set PYTHONPATH=src` followed by `python -m bondforge`. The updated instructions were reviewed in the project documentation.
+One issue identified during review was that the README used Unix-style environment-variable syntax for starting the application, which would not work directly in Windows CMD. The candidate identified this compatibility issue and corrected the instructions to use set PYTHONPATH=src followed by python -m bondforge. The corrected instructions were reviewed, and the project was subsequently tested on the candidate's Windows environment.
 
 The candidate remains responsible for understanding, validating and defending the submitted implementation.
