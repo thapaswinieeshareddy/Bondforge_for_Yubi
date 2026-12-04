@@ -1,9 +1,9 @@
 # Problem 1 - High-Precision Bond Pricing Engine
 
-**Candidate Name:** [Gangavaram Thapaswini Eesha Reddy]  
-**Institution & Roll Identifier:** Vellore Institute of Technology | [23BCE8965]  
+**Candidate Name:** Gangavaram Thapaswini Eesha Reddy  
+**Institution & Roll Identifier:** Vellore Institute of Technology | 23BCE8965
 **GitHub Repository Link:** []  
-**Target Commit Hash:** []
+**Target Commit Hash:** 710a12f3e8bf16cdafbc652e18b6cb4560eb01d5
 
 ## 1. Problem Definition
 
@@ -28,7 +28,7 @@ The core is isolated in `src/bondforge/engine.py`; the HTTP layer is in `api.py`
 
 Input validation rejects non-positive face values, negative coupon rates, unsupported coupon frequencies and invalid settlement dates. The test suite currently contains 31 passing tests covering day-count calculations, bond pricing, clean/dirty price reconciliation, accrued interest, price-yield monotonicity, cash-flow ordering, yield-solver round trips, risk metrics, invalid inputs and API behavior. API tests verify successful yield calculation and rejection of unsupported coupon frequencies. Additional tests cover high and negative yields and all supported coupon frequencies (1, 2, 4 and 12).
 
-These tests establish deterministic behavior for the implemented cases. Concurrent workload behavior, irregular coupon stubs beyond rejection of unsupported first periods, and business-day adjustments have not been fully validated and remain outside the supported scope.
+These tests establish deterministic behavior for the implemented cases. Concurrent workload behavior, irregular first coupon periods are rejected; other irregular stub conventions are not supported, and business-day adjustments have not been fully validated and remain outside the supported scope.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
